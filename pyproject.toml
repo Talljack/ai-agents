@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-agents"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "google-search-results>=2.4.2",
+    "openai>=2.8.0",
+    "python-dotenv>=1.2.1",
+]
+
+[project.scripts]
+agents = "agents.main:main"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agents"]
+
+[tool.hatch.build]
+include = ["src/agents"]
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+fix = true  # 启用自动修复
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (包括 F401 未使用的导入)
+    "I",   # isort (自动排序导入)
+    "UP",  # pyupgrade
+]
+fixable = ["ALL"]  # 所有规则都可以自动修复
+# 忽略特定规则
+ignore = [
+    "E501",  # 行太长 - 描述字符串可以超过 100 字符
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
